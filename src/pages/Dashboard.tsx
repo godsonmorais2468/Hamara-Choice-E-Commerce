@@ -59,7 +59,7 @@ export default function Dashboard() {
     .sort((a, b) => b.popularity - a.popularity)
     .slice(0, 8);
   const star =
-    products.find((p) => p.slug === "long-camel-coat") ?? products[0];
+    products.find((p) => p.slug === "saanjh-georgette-party-saree") ?? products[0];
 
   /** Change filters in the address, so Back from a product lands on the same list. */
   const change = (patch: Patch) => {
@@ -134,7 +134,7 @@ export default function Dashboard() {
         </svg>
         <div className="inner hero-in">
           <div className="hero-copy">
-            <p className="pill">Winter 2026 · Women's boutique</p>
+            <p className="pill">Wedding season 2026 · Indian wear</p>
             <h1 id="hello" className="display">
               <span>{greeting()},</span>
               <span>{first}.</span>
@@ -181,7 +181,7 @@ export default function Dashboard() {
           <div className="hero-art">
             <div className="hero-frame cut">
               <Picture
-                photo={PHOTOS.camelCoat}
+                photo={PHOTOS.sariPinkOrange}
                 sizes="(max-width: 1000px) 90vw, 36vw"
                 eager
                 quiet
@@ -211,13 +211,12 @@ export default function Dashboard() {
         <div className="feature-copy">
           <p className="pill">Just arrived</p>
           <h2 id="feature-title" className="display">
-            Winter,
+            Wedding season,
             <br />
-            unhurried.
+            woven in silk.
           </h2>
           <p>
-            Long coats, soft tailoring and the knits that go under them. Quiet
-            colours, heavy cloth, nothing extra.
+            Banarasi, Kanjivaram and chanderi sarees, with lehengas and suits to match. Handloom silk, real zari, made to be worn again.
           </p>
           <button type="button" className="btn btn-yellow" onClick={shopNew}>
             Shop the edit
@@ -226,7 +225,7 @@ export default function Dashboard() {
         </div>
         <div className="feature-art">
           <Picture
-            photo={PHOTOS.mountainCoat}
+            photo={PHOTOS.bridalGold}
             sizes="(max-width: 900px) 100vw, 60vw"
             quiet
             className="feature-photo"

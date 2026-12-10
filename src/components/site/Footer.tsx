@@ -2,7 +2,7 @@ import { Logo } from '../brand/Logo.tsx'
 import './footer.css'
 
 const COLUMNS = [
-  { title: 'The boutique', items: ["Women's wear", 'Indian wear', 'Tailoring and coats', 'Knitwear and co-ord sets'] },
+  { title: 'The boutique', items: ['Sarees', 'Lehengas', 'Salwar and churidar suits', 'Co-ord sets and dress materials'] },
   { title: 'Service', items: ['Free delivery over ₹4,999', 'Fourteen days to return', 'Size guidance on every piece', 'Delivery in working days'] },
   { title: 'Promise', items: ['Heavy cloth, honest cuts', 'Small runs, every season', 'Styled to be worn out'] },
 ]

@@ -1,16 +1,6 @@
 /** The shapes the shop runs on. They mirror what a REST endpoint would return. */
 
-export type Category =
-  | 'dresses'
-  | 'tops'
-  | 'shirts'
-  | 'trousers'
-  | 'knitwear'
-  | 'co-ords'
-  | 'tailoring'
-  | 'outerwear'
-  | 'ethnic'
-  | 'accessories'
+export type Category = 'sarees' | 'lehengas' | 'suits' | 'coords' | 'materials' | 'accessories'
 
 export type ColourFamily = 'ivory' | 'camel' | 'brown' | 'black' | 'grey' | 'blue' | 'green' | 'red' | 'yellow'
 

@@ -13,7 +13,10 @@ interface Ui {
 
 export const ui = createStore<Ui>({ cartOpen: false, toast: null })
 
-export const openCart = () => ui.set({ cartOpen: true })
+export const openCart = () => {
+  clearTimeout(timer)
+  ui.set({ cartOpen: true, toast: null })
+}
 export const closeCart = () => ui.set({ cartOpen: false })
 
 let timer = 0

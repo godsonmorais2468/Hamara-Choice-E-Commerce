@@ -63,12 +63,12 @@ export default function Login() {
         <span>Boutique</span>
       </div>
       <aside className="login-art">
-        <Picture photo={PHOTOS.duskGown} sizes="100vw" eager quiet className="login-photo s1" />
-        <Picture photo={PHOTOS.ivoryGownLean} sizes="100vw" quiet className="login-photo s2" />
-        <Picture photo={PHOTOS.amberProfile} sizes="100vw" quiet className="login-photo s3" />
+        <Picture photo={PHOTOS.lehengaMaroon} sizes="100vw" eager quiet className="login-photo s1" />
+        <Picture photo={PHOTOS.sariGreen} sizes="100vw" quiet className="login-photo s2" />
+        <Picture photo={PHOTOS.lehengaYellow} sizes="100vw" quiet className="login-photo s3" />
         <span className="login-shade" aria-hidden="true" />
         <div className="login-quote">
-          <p className="pill">Women's boutique</p>
+          <p className="pill">Indian wear boutique</p>
           <p className="display">Style is a choice.</p>
           <p>Discover a world where individuality meets timeless elegance.</p>
         </div>
