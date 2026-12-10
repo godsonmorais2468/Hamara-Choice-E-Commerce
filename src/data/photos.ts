@@ -45,6 +45,10 @@ export const PHOTOS = {
   juttiRed: p('1777980653176-849502631cf6', 'Red embroidered juttis with gold accents', 0.5, 0.5),
   juttiOrange: p('1777980722937-f3f87cd0e226', 'Embroidered orange flat shoes', 0.5, 0.5),
   juttiTeal: p('1777980808039-c8be538797f0', 'Teal embroidered flat shoes with silver embellishment', 0.5, 0.5),
+  // Login backdrop: full-length shots, framed on the dress
+  loginBridal: p('1759906760638-eeffcb471e53', 'Bride in a sindoor red zardozi lehenga', 0.5, 0.95),
+  loginPink: p('1794893552686-6dcb717f20df', 'Woman in a pink embroidered lehenga', 0.5, 0.95),
+  loginAnarkali: p('1773439878514-65d4aeb43046', 'Woman in an indigo anarkali suit', 0.5, 0.9),
 } satisfies Record<string, Photo>
 
 /** The same photograph, cropped close. */

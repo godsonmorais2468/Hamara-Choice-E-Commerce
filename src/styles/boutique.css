@@ -1244,3 +1244,121 @@ body::before {
 .results {
   min-height: 90svh;
 }
+
+
+/* Login backdrop: several full-length photographs at once. */
+.login-collage {
+  position: absolute;
+  inset: 5svh auto auto 3vw;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 22px);
+  width: min(54vw, 780px);
+  height: 62svh;
+}
+.login-collage figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+  animation: collage-in 1.1s var(--out) both, collage-float 9s ease-in-out infinite;
+}
+.login-collage figure:nth-child(1) { animation-delay: 2.4s, 3.5s; margin-top: 3svh; }
+.login-collage figure:nth-child(2) { animation-delay: 2.55s, 4.5s; margin-bottom: 3svh; }
+.login-collage figure:nth-child(3) { animation-delay: 2.7s, 5.5s; margin-top: 5svh; }
+.login-collage figure:nth-child(4) { animation-delay: 2.85s, 6.5s; margin-bottom: 1svh; }
+.login-collage .photo {
+  position: absolute;
+  inset: 0;
+}
+.login-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+@keyframes collage-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.96); }
+}
+@keyframes collage-float {
+  50% { transform: translateY(-9px); }
+}
+@media (max-width: 1100px) {
+  .login-collage { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 52vw; }
+  .login-collage figure:nth-child(4) { display: none; }
+}
+@media (max-width: 900px) {
+  .login-collage { inset: 0 3vw; width: auto; height: 100svh; grid-template-columns: repeat(3, minmax(0, 1fr)); opacity: 0.55; align-items: stretch; }
+  .login-collage figure { margin: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-collage figure { animation: none; }
+}
+
+/* Login collage: one portrait in focus at a time, the rest softly blurred. Automatic. */
+.login-collage figure {
+  filter: blur(4px) brightness(0.5) saturate(0.8);
+  transform: scale(0.96);
+  animation: collage-in 1.1s var(--out) backwards, spot 12s ease-in-out infinite;
+  animation-fill-mode: backwards, none;
+}
+.login-collage figure:nth-child(1) { animation-delay: 2.4s, 2.4s; }
+.login-collage figure:nth-child(2) { animation-delay: 2.55s, 5.4s; }
+.login-collage figure:nth-child(3) { animation-delay: 2.7s, 8.4s; }
+.login-collage figure:nth-child(4) { animation-delay: 2.85s, 11.4s; }
+@keyframes spot {
+  0%,
+  22% {
+    filter: none;
+    transform: scale(1.07);
+    z-index: 2;
+  }
+  30%,
+  94% {
+    filter: blur(4px) brightness(0.5) saturate(0.8);
+    transform: scale(0.96);
+    z-index: 0;
+  }
+  100% {
+    filter: none;
+    transform: scale(1.07);
+    z-index: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-collage figure {
+    animation: none;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Cards: long names and double prices wrap inside the card instead of running past it. */
+.card-text {
+  min-width: 0;
+}
+.card-text h3 {
+  overflow-wrap: anywhere;
+}
+.card-meta {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.card-meta .price {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .card-text h3 {
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+  }
+  .card-meta {
+    font-size: 13.5px;
+  }
+  .price s {
+    margin-right: 5px;
+  }
+}
