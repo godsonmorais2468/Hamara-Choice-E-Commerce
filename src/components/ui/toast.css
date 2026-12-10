@@ -1,0 +1,54 @@
+.toast-slot {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+.toast-slot[data-inside] {
+  position: absolute;
+  inset: 78px 0 auto;
+  z-index: 5;
+  padding: 0 16px;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 52px;
+  padding: 6px 22px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 15px;
+  pointer-events: auto;
+  animation: toast-in 0.5s var(--out);
+}
+.toast button {
+  position: relative;
+  padding: 10px 0;
+  font-weight: 600;
+  white-space: nowrap;
+  background: linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.toast button:hover {
+  background-size: 100% 1px;
+}
+.toast :focus-visible {
+  outline-color: var(--ivory);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (max-width: 860px) {
+  body:has(.buy-bar[data-on]) .toast-slot {
+    bottom: 92px;
+  }
+}

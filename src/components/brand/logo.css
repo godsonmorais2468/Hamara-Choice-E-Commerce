@@ -1,0 +1,105 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.wordmark {
+  display: grid;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.wordmark sup {
+  margin-left: 2px;
+  font-family: var(--sans);
+  font-size: 0.42em;
+  font-weight: 400;
+  line-height: 0;
+  vertical-align: 0.9em;
+}
+.emblem {
+  flex: none;
+  overflow: visible;
+}
+.emblem-ring {
+  fill: var(--yellow);
+  stroke: var(--ink);
+}
+.emblem-h {
+  fill: var(--ink);
+}
+.emblem {
+  transition: transform 0.6s var(--out);
+}
+@media (hover: hover) {
+  a:hover > .logo .emblem,
+  .logo:hover .emblem {
+    transform: rotate(90deg) scale(1.06);
+  }
+}
+
+/* The yellow strip under the name, as in the brand's own logo. */
+.wm-tag {
+  justify-self: stretch;
+  margin-top: 3px;
+  color: var(--ink);
+  padding: 2px 4px 1px;
+  background: var(--yellow);
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Wider lettering so both lines and the BOUTIQUE bar share one width. */
+.wordmark {
+  position: relative;
+  justify-items: start;
+  line-height: 0.95;
+  letter-spacing: 0.12em;
+}
+.wordmark sup {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 2px;
+}
+.wm-tag {
+  width: 100%;
+  margin-top: 4px;
+  padding: 2px 0 2px 0.34em;
+  font-size: 0.52em;
+  font-weight: 800;
+  letter-spacing: 0.34em;
+}
+
+/* Logo strip: same heavy face as the name, bigger. */
+.wm-tag {
+  font-family: var(--heavy, 'Arial Black', Arial, sans-serif);
+  font-size: 0.64em;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  padding: 3px 0 2px 0.3em;
+}
+
+.wordmark {
+  letter-spacing: 0;
+  justify-items: stretch;
+}
+.wm-line {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.12em;
+}
+.wm-line sup {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 2px;
+}

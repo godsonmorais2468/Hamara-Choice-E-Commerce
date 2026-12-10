@@ -1,0 +1,38 @@
+.ticker {
+  height: 38px;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: drift 46s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker ul {
+  display: flex;
+  flex: none;
+}
+.ticker li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker .diamond {
+  color: var(--yellow);
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}

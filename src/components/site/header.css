@@ -1,0 +1,156 @@
+.sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  background: var(--ivory);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.brand {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cart-btn .badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--ink);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  animation: pop 0.5s var(--out);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+@media (hover: hover) {
+  .cart-btn:hover .icon {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+
+.account {
+  position: relative;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: 17px;
+  text-align: center;
+  box-shadow: 0 0 0 0 var(--yellow);
+  transition:
+    box-shadow 0.4s var(--ease),
+    transform 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .avatar:hover {
+    box-shadow: 0 0 0 4px var(--yellow);
+  }
+}
+.avatar:active {
+  transform: scale(0.94);
+}
+.account[data-open] .avatar {
+  box-shadow: 0 0 0 4px var(--yellow);
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: 264px;
+  padding: 20px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 8px 8px 0 var(--yellow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transform-origin: 100% 0;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--out),
+    visibility 0.4s;
+}
+.account[data-open] .menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.menu-name {
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.menu-mail {
+  margin-bottom: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.menu-out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  width: calc(100% + 16px);
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+  transition: background 0.25s;
+}
+.menu-out .icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .menu-out:hover {
+    background: var(--yellow);
+  }
+  .menu-out:hover .icon {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 560px) {
+  .wordmark {
+    font-size: 15px;
+  }
+}

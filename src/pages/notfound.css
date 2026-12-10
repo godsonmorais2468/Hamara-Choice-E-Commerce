@@ -1,0 +1,13 @@
+.missing {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 20px;
+  min-height: 60svh;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.missing h1 {
+  max-width: 14ch;
+  font-size: clamp(28px, 6vw, 72px);
+}

@@ -1,0 +1,214 @@
+.card {
+  position: relative;
+  container-type: inline-size;
+}
+.card-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--beige);
+}
+.card-visual::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 6px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease);
+  pointer-events: none;
+}
+.card-visual > a {
+  display: block;
+}
+.card-back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.card-new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 7px 12px 6px;
+  background: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.card-rank {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+  transition: transform 0.6s var(--out);
+}
+
+/* The quick-add row: hidden until the card is hovered or something inside it has focus. */
+.card-add {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--out);
+}
+.card-add-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.75);
+}
+.card-sizes {
+  display: flex;
+  gap: 4px;
+}
+.card-sizes button,
+.card-one {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1.5px solid rgb(255 255 255 / 0.4);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease);
+}
+.card-one {
+  width: 100%;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.card-sizes button:disabled {
+  color: rgb(255 255 255 / 0.35);
+  text-decoration: line-through;
+  border-color: rgb(255 255 255 / 0.15);
+}
+.card-add :focus-visible {
+  outline-color: var(--yellow);
+}
+@media (hover: hover) {
+  .card-add {
+    display: flex;
+  }
+  .card:hover .card-add,
+  .card:focus-within .card-add {
+    transform: none;
+  }
+  .card:hover .card-back {
+    opacity: 1;
+  }
+  .card:hover .photo img {
+    transform: scale(1.05);
+  }
+  .card:hover .card-visual::after {
+    transform: none;
+  }
+  .card:hover .card-rank {
+    transform: translateY(6px) rotate(-4deg);
+  }
+  .card-sizes button:not(:disabled):hover,
+  .card-one:hover {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+}
+.card-sizes button:not(:disabled):active,
+.card-one:active {
+  transform: scale(0.94);
+}
+
+.card-text {
+  display: grid;
+  gap: 6px;
+  padding: 14px 2px 0;
+}
+.card-text h3 {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.card-text h3 a {
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
+  background: linear-gradient(var(--yellow), var(--yellow)) 0 calc(100% - 6px) / 0 6px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover .card-text h3 a {
+    background-size: 100% 6px;
+  }
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.price s {
+  margin-right: 8px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.dots {
+  display: inline-flex;
+}
+.dots i {
+  width: 14px;
+  height: 14px;
+  margin-left: -4px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover .dots i {
+    transform: translateX(calc(var(--n, 0) * 3px));
+  }
+  .card:hover .dots i:nth-child(2) {
+    --n: 1;
+  }
+  .card:hover .dots i:nth-child(3) {
+    --n: 2;
+  }
+}
+
+/* Narrow cards have room for the sizes only. */
+@container (max-width: 290px) {
+  .card-add-label {
+    display: none;
+  }
+  .card-add {
+    justify-content: center;
+  }
+}
